@@ -1,0 +1,447 @@
+/* ==========================================================================
+   admin-list.css
+   Stylesheet untuk halaman daftar/CRUD index admin (materi.php, topik.php,
+   percakapan.php, latihan.php, dst). Memakai token warna & font yang sama
+   dengan admin-form.css supaya konsisten, tapi layoutnya topbar + tabel,
+   bukan kartu form. Include SETELAH style.css.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap');
+
+:root{
+  --al-navy: #1E2A45;
+  --al-navy-soft: #445069;
+  --al-paper: #F6F2E7;
+  --al-card: #FFFFFF;
+  --al-gold: #C9973B;
+  --al-teal: #3A6B70;
+  --al-line: #E9E2D0;
+  --al-danger: #A8433A;
+  --al-radius: 14px;
+
+  /* JLPT gradient: N5 (easiest) -> N1 (hardest) */
+  --al-n5: #3A6B70;
+  --al-n4: #4F7A9C;
+  --al-n3: #C9973B;
+  --al-n2: #C17A3B;
+  --al-n1: #A8433A;
+}
+
+.al-page{
+  font-family: 'Zen Maru Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(58,107,112,0.07), transparent 42%),
+    var(--al-paper);
+  min-height: 100vh;
+  color: var(--al-navy);
+}
+
+/* ---------- topbar ---------- */
+.al-topbar{
+  background: var(--al-navy);
+  color: #fff;
+}
+
+.al-topbar-inner{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 26px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.al-eyebrow{
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--al-gold);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.al-brand h1{
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 25px;
+  margin: 0;
+  color: #fff;
+}
+
+.al-actions{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.al-btn{
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  border-radius: 9px;
+  padding: 10px 18px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform .1s ease, background .15s ease, border-color .15s ease;
+}
+
+.al-btn-primary{
+  background: var(--al-gold);
+  color: var(--al-navy);
+}
+
+.al-btn-primary:hover{
+  background: #dba94a;
+  transform: translateY(-1px);
+}
+
+.al-btn-ghost{
+  background: transparent;
+  border-color: rgba(255,255,255,0.35);
+  color: #fff;
+}
+
+.al-btn-ghost:hover{
+  border-color: #fff;
+  background: rgba(255,255,255,0.08);
+}
+
+/* ---------- main / card / table ---------- */
+.al-main{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 28px 56px;
+}
+
+.al-card{
+  background: var(--al-card);
+  border: 1px solid var(--al-line);
+  border-radius: var(--al-radius);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(30,42,69,0.05), 0 12px 32px -18px rgba(30,42,69,0.18);
+}
+
+.al-table{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+.al-table thead th{
+  text-align: left;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--al-navy-soft);
+  background: #FBF8F0;
+  padding: 14px 18px;
+  border-bottom: 1.5px solid var(--al-line);
+  white-space: nowrap;
+}
+
+.al-table tbody td{
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--al-line);
+  vertical-align: top;
+  color: var(--al-navy);
+}
+
+.al-table tbody tr:last-child td{
+  border-bottom: none;
+}
+
+.al-table tbody tr{
+  transition: background .12s ease;
+}
+
+.al-table tbody tr:hover{
+  background: #FBF8F0;
+}
+
+.al-table td.al-id{
+  color: #A39C87;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.al-table td.al-jp{
+  font-weight: 500;
+}
+
+.al-empty{
+  text-align: center;
+  padding: 46px 20px;
+  color: #9A947F;
+  font-size: 14px;
+}
+
+/* ---------- badges (JLPT level) ---------- */
+.al-badge{
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.al-badge-n5{ background: var(--al-n5); }
+.al-badge-n4{ background: var(--al-n4); }
+.al-badge-n3{ background: var(--al-n3); }
+.al-badge-n2{ background: var(--al-n2); }
+.al-badge-n1{ background: var(--al-n1); }
+
+/* ---------- row action icon buttons ---------- */
+.al-row-actions{
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.al-icon-btn{
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 14px;
+  border: 1.5px solid var(--al-line);
+  background: #FCFAF4;
+  transition: all .15s ease;
+}
+
+.al-icon-btn.edit:hover{
+  border-color: var(--al-gold);
+  background: rgba(201,151,59,0.12);
+}
+
+.al-icon-btn.delete:hover{
+  border-color: var(--al-danger);
+  background: rgba(168,67,58,0.1);
+}
+
+/* ------------------------------------------------------------------------
+   Multi-link topbar (used on pages with many nav destinations, e.g.
+   admin.php's dashboard nav). Plain text links instead of filled buttons
+   so a long list of destinations doesn't turn into a wall of buttons.
+   ------------------------------------------------------------------------ */
+.al-nav-links{
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.al-navlink{
+  font-size: 13.5px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.82);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background .15s ease, color .15s ease;
+}
+
+.al-navlink:hover{
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.al-navlink.is-active{
+  background: rgba(201,151,59,0.18);
+  color: var(--al-gold);
+}
+
+.al-btn-danger{
+  background: transparent;
+  border-color: rgba(168,67,58,0.55);
+  color: #f1a99f;
+  margin-left: 4px;
+}
+
+.al-btn-danger:hover{
+  background: rgba(168,67,58,0.18);
+  border-color: #f1a99f;
+  color: #fff;
+}
+
+/* ------------------------------------------------------------------------
+   Stats grid (dashboard summary cards)
+   ------------------------------------------------------------------------ */
+.al-stats-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.al-stat-card{
+  background: var(--al-card);
+  border: 1px solid var(--al-line);
+  border-radius: var(--al-radius);
+  padding: 18px 20px;
+  box-shadow: 0 1px 3px rgba(30,42,69,0.05), 0 12px 28px -20px rgba(30,42,69,0.18);
+}
+
+.al-stat-card--level{
+  padding: 16px 18px;
+}
+
+.al-stat-card--level .al-stat-label{
+  margin-bottom: 10px;
+}
+
+.al-stat-card--level .al-stat-number{
+  font-size: 26px;
+}
+
+.al-stat-label{
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--al-navy-soft);
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.al-stat-number{
+  font-family: 'Fraunces', serif;
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--al-navy);
+  margin: 0;
+}
+
+.al-stat-card--cta{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--al-navy);
+  border-color: var(--al-navy);
+}
+
+.al-stat-card--cta .al-stat-label{
+  color: rgba(255,255,255,0.75);
+}
+
+.al-stat-card--cta .al-btn-primary{
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+/* ------------------------------------------------------------------------
+   Toolbar / search
+   ------------------------------------------------------------------------ */
+.al-toolbar{
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--al-line);
+  background: #FBF8F0;
+}
+
+.al-search-box{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.al-search-box input[type="text"]{
+  font-family: inherit;
+  font-size: 13.5px;
+  border: 1.5px solid var(--al-line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  width: 260px;
+  background: #fff;
+  color: var(--al-navy);
+}
+
+.al-search-box input[type="text"]:focus{
+  outline: none;
+  border-color: var(--al-gold);
+  box-shadow: 0 0 0 3px rgba(201,151,59,0.15);
+}
+
+.al-search-box button{
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  background: var(--al-navy);
+  color: #fff;
+  cursor: pointer;
+}
+
+.al-search-box button:hover{
+  background: #16213a;
+}
+
+.al-clear-search{
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--al-navy-soft);
+  padding: 6px;
+}
+
+/* ------------------------------------------------------------------------
+   Sortable table headers
+   ------------------------------------------------------------------------ */
+.al-table thead th a{
+  color: inherit;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.al-table thead th a:hover{
+  color: var(--al-navy);
+}
+
+/* Generic neutral tag (for non-JLPT categorical values, e.g. hiragana kategori) */
+.al-tag{
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #EFEADA;
+  color: var(--al-navy-soft);
+}
+
+@media (max-width: 900px){
+  .al-stats-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 720px){
+  .al-table{ font-size: 13px; }
+  .al-table thead{ display: none; }
+  .al-table tbody tr{ display: block; border-bottom: 8px solid var(--al-paper); }
+  .al-table tbody td{
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px dashed var(--al-line);
+    text-align: right;
+  }
+  .al-table tbody td::before{
+    content: attr(data-label);
+    font-weight: 700;
+    color: var(--al-navy-soft);
+    text-align: left;
+  }
+  .al-table tbody td:last-child{ border-bottom: none; justify-content: flex-end; }
+}

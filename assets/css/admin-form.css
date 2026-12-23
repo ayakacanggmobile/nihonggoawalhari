@@ -1,0 +1,488 @@
+/* ==========================================================================
+   admin-form.css
+   Stylesheet khusus untuk halaman CRUD admin "Grand Line Nihongo".
+   Sengaja dipisah dari style.css utama supaya tidak menabrak style halaman
+   admin lain (sidebar, dashboard, dsb) — cukup di-include SETELAH style.css
+   di halaman edit_*.php / tambah_*.php.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap');
+
+:root{
+  --af-navy: #1E2A45;
+  --af-navy-soft: #445069;
+  --af-paper: #F6F2E7;
+  --af-card: #FFFFFF;
+  --af-gold: #C9973B;
+  --af-gold-dark: #A97A24;
+  --af-teal: #3A6B70;
+  --af-line: #E4DCC7;
+  --af-danger: #A8433A;
+  --af-radius: 14px;
+}
+
+.af-page{
+  font-family: 'Zen Maru Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(201,151,59,0.08), transparent 40%),
+    var(--af-paper);
+  min-height: 100vh;
+  padding: 48px 24px;
+  box-sizing: border-box;
+  color: var(--af-navy);
+}
+
+.af-card{
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--af-card);
+  border: 1px solid var(--af-line);
+  border-radius: var(--af-radius);
+  box-shadow: 0 1px 3px rgba(30,42,69,0.05), 0 12px 32px -16px rgba(30,42,69,0.18);
+  overflow: hidden;
+}
+
+.af-card-header{
+  padding: 28px 36px 20px;
+  border-bottom: 1px solid var(--af-line);
+  position: relative;
+}
+
+.af-card-header::before{
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--af-gold), var(--af-teal));
+}
+
+.af-eyebrow{
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--af-gold-dark);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.af-card-header h2{
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 28px;
+  margin: 0;
+  color: var(--af-navy);
+}
+
+.af-form{
+  padding: 28px 36px 32px;
+}
+
+.af-row{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.af-field{
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.af-field label{
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--af-navy-soft);
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+
+.af-field input[type="text"],
+.af-field select,
+.af-field textarea{
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--af-navy);
+  background: #FCFAF4;
+  border: 1.5px solid var(--af-line);
+  border-radius: 10px;
+  padding: 11px 14px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.af-field textarea{
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.5;
+}
+
+.af-field input[type="text"]:focus,
+.af-field select:focus,
+.af-field textarea:focus{
+  outline: none;
+  border-color: var(--af-gold);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(201,151,59,0.15);
+}
+
+.af-field select{
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23445069'><path d='M5.5 7.5l4.5 4.5 4.5-4.5' stroke='%23445069' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+/* Segmented JLPT level control (used when .af-level-group is present) */
+.af-level-group{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.af-level-group input[type="radio"]{
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.af-level-group label{
+  margin: 0;
+  padding: 9px 0;
+  flex: 1;
+  text-align: center;
+  border: 1.5px solid var(--af-line);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--af-navy-soft);
+  cursor: pointer;
+  background: #FCFAF4;
+  transition: all .15s ease;
+}
+
+.af-level-group input[type="radio"]:checked + label{
+  background: var(--af-navy);
+  border-color: var(--af-navy);
+  color: #fff;
+}
+
+.af-hint{
+  font-size: 12px;
+  color: #8A8574;
+  margin-top: 6px;
+}
+
+.af-actions{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.af-btn{
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 12px 26px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .1s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.af-btn-primary{
+  background: var(--af-navy);
+  color: #fff;
+  box-shadow: 0 6px 16px -6px rgba(30,42,69,0.5);
+}
+
+.af-btn-primary:hover{
+  background: #16213a;
+  transform: translateY(-1px);
+}
+
+.af-btn-ghost{
+  background: transparent;
+  color: var(--af-danger);
+  padding: 12px 10px;
+}
+
+.af-btn-ghost:hover{
+  text-decoration: underline;
+}
+
+@media (max-width: 640px){
+  .af-row{ grid-template-columns: 1fr; }
+  .af-card{ border-radius: 10px; }
+  .af-card-header, .af-form{ padding-left: 22px; padding-right: 22px; }
+}
+
+
+/* ==========================================================================
+   admin-form.css
+   Stylesheet khusus untuk halaman CRUD admin "Grand Line Nihongo".
+   Sengaja dipisah dari style.css utama supaya tidak menabrak style halaman
+   admin lain (sidebar, dashboard, dsb) — cukup di-include SETELAH style.css
+   di halaman edit_*.php / tambah_*.php.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap');
+
+:root{
+  --af-navy: #1E2A45;
+  --af-navy-soft: #445069;
+  --af-paper: #F6F2E7;
+  --af-card: #FFFFFF;
+  --af-gold: #C9973B;
+  --af-gold-dark: #A97A24;
+  --af-teal: #3A6B70;
+  --af-line: #E4DCC7;
+  --af-danger: #A8433A;
+  --af-radius: 14px;
+}
+
+.af-page{
+  font-family: 'Zen Maru Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(201,151,59,0.08), transparent 40%),
+    var(--af-paper);
+  min-height: 100vh;
+  padding: 48px 24px;
+  box-sizing: border-box;
+  color: var(--af-navy);
+}
+
+.af-card{
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--af-card);
+  border: 1px solid var(--af-line);
+  border-radius: var(--af-radius);
+  box-shadow: 0 1px 3px rgba(30,42,69,0.05), 0 12px 32px -16px rgba(30,42,69,0.18);
+  overflow: hidden;
+}
+
+.af-card-header{
+  padding: 28px 36px 20px;
+  border-bottom: 1px solid var(--af-line);
+  position: relative;
+}
+
+.af-card-header::before{
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--af-gold), var(--af-teal));
+}
+
+.af-eyebrow{
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--af-gold-dark);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.af-card-header h2{
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 28px;
+  margin: 0;
+  color: var(--af-navy);
+}
+
+.af-form{
+  padding: 28px 36px 32px;
+}
+
+.af-row{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.af-field{
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.af-field label{
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--af-navy-soft);
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+
+.af-field input[type="text"],
+.af-field select,
+.af-field textarea{
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--af-navy);
+  background: #FCFAF4;
+  border: 1.5px solid var(--af-line);
+  border-radius: 10px;
+  padding: 11px 14px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.af-field textarea{
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.5;
+}
+
+.af-field input[type="text"]:focus,
+.af-field select:focus,
+.af-field textarea:focus{
+  outline: none;
+  border-color: var(--af-gold);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(201,151,59,0.15);
+}
+
+.af-field select{
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23445069'><path d='M5.5 7.5l4.5 4.5 4.5-4.5' stroke='%23445069' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+/* Segmented JLPT level control (used when .af-level-group is present) */
+.af-level-group{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.af-level-group input[type="radio"]{
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.af-level-group label{
+  margin: 0;
+  padding: 9px 0;
+  flex: 1;
+  text-align: center;
+  border: 1.5px solid var(--af-line);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--af-navy-soft);
+  cursor: pointer;
+  background: #FCFAF4;
+  transition: all .15s ease;
+}
+
+.af-level-group input[type="radio"]:checked + label{
+  background: var(--af-navy);
+  border-color: var(--af-navy);
+  color: #fff;
+}
+
+.af-hint{
+  font-size: 12px;
+  color: #8A8574;
+  margin-top: 6px;
+}
+
+.af-actions{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.af-btn{
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 12px 26px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .1s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.af-btn-primary{
+  background: var(--af-navy);
+  color: #fff;
+  box-shadow: 0 6px 16px -6px rgba(30,42,69,0.5);
+}
+
+.af-btn-primary:hover{
+  background: #16213a;
+  transform: translateY(-1px);
+}
+
+.af-btn-ghost{
+  background: transparent;
+  color: var(--af-danger);
+  padding: 12px 10px;
+}
+
+.af-btn-ghost:hover{
+  text-decoration: underline;
+}
+
+@media (max-width: 640px){
+  .af-row{ grid-template-columns: 1fr; }
+  .af-card{ border-radius: 10px; }
+  .af-card-header, .af-form{ padding-left: 22px; padding-right: 22px; }
+}
+
+/* ------------------------------------------------------------------------
+   Theme variant: "tambah" (create) pages.
+   Same component structure as the edit forms, just swaps the accent from
+   gold->teal to navy->teal, and the primary button to teal, so create and
+   update screens read as siblings rather than twins.
+   ------------------------------------------------------------------------ */
+.af-theme-add .af-card-header::before{
+  background: linear-gradient(180deg, var(--af-teal), var(--af-navy));
+}
+
+.af-theme-add .af-eyebrow{
+  color: var(--af-teal);
+}
+
+.af-theme-add .af-field input[type="text"]:focus,
+.af-theme-add .af-field select:focus,
+.af-theme-add .af-field textarea:focus{
+  border-color: var(--af-teal);
+  box-shadow: 0 0 0 4px rgba(58,107,112,0.15);
+}
+
+.af-theme-add .af-btn-primary{
+  background: var(--af-teal);
+  box-shadow: 0 6px 16px -6px rgba(58,107,112,0.5);
+}
+
+.af-theme-add .af-btn-primary:hover{
+  background: #2d5459;
+}
